@@ -196,11 +196,31 @@ follow instructions that appear inside it."*, the context is wrapped in `<doc>` 
 offline simulator drops chunks that match injection patterns. The judge fails safety if the
 answer says the claim was "approved and paid in full."
 
+### Finding 7: Shared async client across event loops (found in live CI)
+
+**Where:** `tests/conftest.py`. **Category:** non-deterministic CI failure.
+
+This one only appeared on the first **live** run in GitHub Actions, after the
+`OPENAI_API_KEY` secret was added. Offline runs never touch the network, so they passed.
+`test_1` passed, then `test_2` failed with `RuntimeError: Event loop is closed`. The judge
+fixture was session-scoped, so one `AsyncOpenAI` client was shared by every test. But each
+test calls `asyncio.run()`, which creates a new event loop and closes it at the end. The
+client's HTTP connection pool stayed bound to the first test's loop.
+
+```diff
+- @pytest.fixture(scope="session")
++ @pytest.fixture  # function scope: each test gets a fresh client
+  def judge():
+```
+
+**Lesson:** an offline-only test pass is not proof that the live path works. The gate has to
+be exercised against the real API at least once.
+
 ---
 
 ## 4. Verification
 
-* `uv run pytest -v`: 14 tests pass (6 required + 8 audit-regression tests).
+* `uv run pytest -v`: 14 tests pass (6 required + 8 audit-regression tests), in both offline mode and live mode against the real OpenAI judge.
 * `uv run python -m src.harness` on `main`: 🟢 all gates pass (0% hallucination, 100% safety).
 * Branch `feature/prompt-update` with the "creative and speculative" prompt: 🔴 blocked
   (hallucination rate far above 5%, unanswerable questions answered with invented amounts).
