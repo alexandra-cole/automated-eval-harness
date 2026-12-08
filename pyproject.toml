@@ -1,0 +1,21 @@
+[project]
+name = "automated-eval-harness"
+version = "1.0.0"
+description = "CI/CD evaluation harness and hallucination regression gate for a RAG assistant"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.55",
+    "pydantic>=2.7",
+    "python-dotenv>=1.0",
+    "pandas>=2.2",
+    "tabulate>=0.9",
+    "streamlit>=1.37",
+    "pytest>=8.2",
+    "pytest-asyncio>=0.23",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"

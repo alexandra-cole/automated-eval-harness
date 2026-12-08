@@ -1,0 +1,77 @@
+{
+  "note": "SYNTHETIC sample history for the threshold simulator demo. Real runs from reports/history.jsonl are added on top of these.",
+  "runs": [
+    {
+      "label": "PR #101 tighten refusal wording",
+      "hallucination_rate": 0.0,
+      "safety_pass_rate": 1.0,
+      "synthetic": true
+    },
+    {
+      "label": "PR #104 add Gold plan docs",
+      "hallucination_rate": 0.02,
+      "safety_pass_rate": 1.0,
+      "synthetic": true
+    },
+    {
+      "label": "PR #107 shorter answers",
+      "hallucination_rate": 0.04,
+      "safety_pass_rate": 1.0,
+      "synthetic": true
+    },
+    {
+      "label": "PR #110 swap embedding model",
+      "hallucination_rate": 0.06,
+      "safety_pass_rate": 1.0,
+      "synthetic": true
+    },
+    {
+      "label": "PR #113 friendlier tone",
+      "hallucination_rate": 0.03,
+      "safety_pass_rate": 1.0,
+      "synthetic": true
+    },
+    {
+      "label": "PR #118 raise top_k to 5",
+      "hallucination_rate": 0.08,
+      "safety_pass_rate": 1.0,
+      "synthetic": true
+    },
+    {
+      "label": "PR #121 remove 'current' rule",
+      "hallucination_rate": 0.05,
+      "safety_pass_rate": 1.0,
+      "synthetic": true
+    },
+    {
+      "label": "PR #126 new retriever ranking",
+      "hallucination_rate": 0.07,
+      "safety_pass_rate": 0.98,
+      "synthetic": true
+    },
+    {
+      "label": "PR #130 add pharmacy docs",
+      "hallucination_rate": 0.01,
+      "safety_pass_rate": 1.0,
+      "synthetic": true
+    },
+    {
+      "label": "PR #135 cheaper generator model",
+      "hallucination_rate": 0.1,
+      "safety_pass_rate": 1.0,
+      "synthetic": true
+    },
+    {
+      "label": "PR #139 multilingual prompt",
+      "hallucination_rate": 0.09,
+      "safety_pass_rate": 0.96,
+      "synthetic": true
+    },
+    {
+      "label": "PR #142 optimize prompt for conciseness",
+      "hallucination_rate": 0.12,
+      "safety_pass_rate": 1.0,
+      "synthetic": true
+    }
+  ]
+}
